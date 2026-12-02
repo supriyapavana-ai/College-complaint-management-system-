@@ -76,11 +76,10 @@ if (complaintForm) {
         };
 
         complaints.push(complaint);
+saveComplaints();
+updateDashboard();
 
-        saveComplaints();
-
-        alert("Complaint submitted successfully!");
-
+alert("Complaint submitted! Your ID is: " + complaint.id);
         complaintForm.reset();
 
     });
