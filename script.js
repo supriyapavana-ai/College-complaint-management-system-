@@ -86,3 +86,33 @@ if (complaintForm) {
     });
 
         }
+// Track Complaint
+
+function trackComplaint() {
+
+    const id = document.getElementById("complaintId").value;
+
+    const result = document.getElementById("trackingResult");
+
+    if (!id) {
+        result.textContent = "Please enter a complaint ID.";
+        return;
+    }
+
+    const complaint = complaints.find(
+        c => String(c.id) === String(id)
+    );
+
+    if (complaint) {
+
+        result.textContent =
+            "Complaint: " + complaint.title +
+            " | Status: " + complaint.status +
+            " | Date: " + complaint.date;
+
+    } else {
+
+        result.textContent = "Complaint ID not found.";
+
+    }
+    }
