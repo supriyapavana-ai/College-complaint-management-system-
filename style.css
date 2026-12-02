@@ -1,0 +1,42 @@
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #263238;
+    min-height: 100vh;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Main heading */
+h1 {
+    color: #243b70;
+    font-size: 32px;
+    margin-top: 100px;
+    margin-bottom: 20px;
+}
+
+/* Welcome message */
+p {
+    color: #64748b;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 25px;
+        margin-top: 60px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+  }
