@@ -41,7 +41,55 @@
             <a href="#" class="btn secondary">Track Complaint</a>
         </div>
     </section>
+<!-- Complaint Form -->
+<section class="complaint-section" id="complaint">
 
+    <h2>Submit a Complaint</h2>
+
+    <p>Tell us about the issue you're facing on campus.</p>
+
+    <form id="complaintForm">
+
+        <input type="text" id="studentName"
+        placeholder="Student Name" required>
+
+        <input type="text" id="usn"
+        placeholder="University Seat Number (USN)" required>
+
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option>AI & Data Science</option>
+            <option>Computer Science</option>
+            <option>Information Science</option>
+            <option>Electronics</option>
+            <option>Mechanical</option>
+            <option>Other</option>
+        </select>
+
+        <select id="category" required>
+            <option value="">Select Complaint Category</option>
+            <option>Wi-Fi</option>
+            <option>Classroom</option>
+            <option>Washroom</option>
+            <option>Drinking Water</option>
+            <option>Infrastructure</option>
+            <option>Other</option>
+        </select>
+
+        <input type="text" id="location"
+        placeholder="Location of the Issue" required>
+
+        <input type="text" id="title"
+        placeholder="Complaint Title" required>
+
+        <textarea id="description"
+        placeholder="Describe your problem..." required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+            </section>
     <!-- Features Section -->
     <section class="features">
 
