@@ -35,8 +35,18 @@ header {
 .logo {
     color: #e9d7b5;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 29px;
+    font-size: 36px;
+    font-weight: 700;
     letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #c4a77d;
+    padding-bottom: 4px;
+}
+
+.logo::before {
+    content: "✦ ";
+    color: #c9a66b;
+    font-size: 25px;
 }
 
 .nav-links {
