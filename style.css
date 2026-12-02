@@ -1,181 +1,129 @@
-/* General page styling */
+/* CAMPUSCORE - MAIN STYLES */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #263238;
+    background: #f7f9fc;
+    color: #263445;
+    line-height: 1.6;
 }
 
-/* Navigation */
+/* NAVIGATION */
+
 header {
-    background: #243b70;
-    padding: 20px 7%;
+    background: #172b4d;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
 }
 
 .logo {
     color: white;
     font-size: 25px;
     font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.navbar ul {
-    display: flex;
+.nav-links {
     list-style: none;
-    gap: 25px;
+    display: flex;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
-.navbar a {
+.nav-links a {
     color: white;
     text-decoration: none;
     font-size: 14px;
 }
 
-/* Welcome section */
+.nav-links a:hover {
+    color: #79c4ff;
+}
+
+/* HOME SECTION */
+
 .hero {
     text-align: center;
-    padding: 90px 20px;
-    background: #e5edff;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #e7f1ff, #f5f8ff);
 }
 
 .hero h1 {
-    color: #243b70;
-    font-size: 38px;
-    margin-bottom: 20px;
-}
-
-.hero h2 {
-    font-size: 23px;
+    font-size: 40px;
+    color: #172b4d;
     margin-bottom: 15px;
 }
 
 .hero p {
-    color: #64748b;
-    line-height: 1.7;
-    max-width: 650px;
-    margin: 0 auto 30px;
+    max-width: 700px;
+    margin: 10px auto;
+    color: #52647a;
 }
 
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
+.hero-buttons {
+    margin-top: 30px;
 }
 
 .btn {
     display: inline-block;
-    background: #3157a4;
+    background: #315b9a;
     color: white;
-    padding: 13px 25px;
+    padding: 12px 24px;
+    margin: 8px;
     border-radius: 7px;
     text-decoration: none;
 }
 
-.btn.secondary {
-    background: white;
-    color: #3157a4;
-    border: 1px solid #3157a4;
+.btn:hover {
+    background: #203f70;
 }
 
-/* Features */
-.features {
-    padding: 60px 7%;
+/* COMMON SECTION */
+
+section {
+    padding: 65px 20px;
+    scroll-margin-top: 90px;
+}
+
+section h2 {
     text-align: center;
-}
-
-.features h2 {
-    color: #243b70;
-    margin-bottom: 35px;
-}
-
-.feature-container {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.feature-card {
-    background: white;
-    padding: 30px 20px;
-    border-radius: 12px;
-    width: 280px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-}
-
-.feature-card h3 {
-    margin-bottom: 15px;
-    color: #3157a4;
-}
-
-.feature-card p {
-    color: #64748b;
-    line-height: 1.6;
-}
-
-/* Footer */
-footer {
-    background: #243b70;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-
-/* Mobile layout */
-@media (max-width: 600px) {
-    .hero h1 {
-        font-size: 28px;
-    }
-
-    .hero h2 {
-        font-size: 19px;
-    }
-
-    .navbar {
-        justify-content: center;
-    }
-
-    .navbar ul {
-        justify-content: center;
-        gap: 15px;
-    }
-}
-/* Complaint Form Section */
-
-.complaint-section {
-    background: white;
-    padding: 50px 20px;
-    text-align: center;
-}
-
-.complaint-section h2 {
-    color: #243b70;
     font-size: 28px;
+    color: #172b4d;
     margin-bottom: 12px;
 }
 
-.complaint-section p {
+section > p {
+    text-align: center;
     color: #64748b;
     margin-bottom: 25px;
 }
 
+/* COMPLAINT FORM */
+
+.complaint-section {
+    background: white;
+}
+
 #complaintForm {
-    max-width: 550px;
-    margin: auto;
+    max-width: 600px;
+    margin: 30px auto 0;
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -186,21 +134,23 @@ footer {
 #complaintForm textarea {
     width: 100%;
     padding: 14px;
-    border: 1px solid #d5dce8;
+    border: 1px solid #ccd5e0;
     border-radius: 7px;
     font-size: 15px;
-    background: #f9fbff;
+    font-family: Arial, sans-serif;
 }
 
-#complaintForm textarea {
-    min-height: 120px;
-    resize: vertical;
+#complaintForm input:focus,
+#complaintForm select:focus,
+#complaintForm textarea:focus {
+    outline: none;
+    border-color: #315b9a;
 }
 
 #complaintForm button {
-    background: #3157a4;
-    color: white;
     padding: 14px;
+    background: #315b9a;
+    color: white;
     border: none;
     border-radius: 7px;
     font-size: 16px;
@@ -208,91 +158,206 @@ footer {
 }
 
 #complaintForm button:hover {
-    background: #243b70;
-    }
-.dashboard-section {
-    padding: 50px 20px;
-    text-align: center;
-    background: #f4f7fc;
+    background: #203f70;
 }
 
-.dashboard-section h2 {
-    font-size: 28px;
-    margin-bottom: 10px;
+/* TRACKING SECTION */
+
+.tracking-section {
+    background: #eef3fa;
+    text-align: center;
+}
+
+.tracking-box {
+    max-width: 500px;
+    margin: 25px auto;
+}
+
+.tracking-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccd5e0;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.tracking-box button {
+    padding: 12px 25px;
+    background: #315b9a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#trackingResult {
+    margin-top: 20px;
+    padding: 12px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* STUDENT DASHBOARD */
+
+.dashboard-section {
+    background: white;
+    text-align: center;
 }
 
 .dashboard-container {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 22px;
     flex-wrap: wrap;
     margin-top: 30px;
 }
 
 .dashboard-card {
-    background: white;
-    padding: 25px;
-    width: 200px;
+    background: #f0f5fc;
+    width: 210px;
+    padding: 28px 20px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #dce6f3;
+}
+
+.dashboard-card h3 {
+    color: #52647a;
+    font-size: 17px;
 }
 
 .dashboard-card p {
-    font-size: 30px;
+    font-size: 34px;
     font-weight: bold;
     color: #315b9a;
-    }
-.admin-section {
-    padding: 50px 20px;
-    text-align: center;
-    background: #ffffff;
+    margin-top: 10px;
 }
 
-.admin-section h2 {
-    font-size: 28px;
-    margin-bottom: 10px;
+/* ADMIN DASHBOARD */
+
+.admin-section {
+    background: #eef3fa;
 }
 
 .admin-box {
-    max-width: 800px;
+    max-width: 850px;
     margin: 30px auto;
     padding: 25px;
-    background: #f4f7fc;
+    background: white;
     border-radius: 12px;
 }
 
+.admin-box h3 {
+    margin-bottom: 20px;
+    color: #172b4d;
+}
+
 .admin-complaint-card {
-    background: white;
+    background: #f7f9fc;
     padding: 20px;
     margin: 15px 0;
-    border-radius: 10px;
-    text-align: left;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    border: 1px solid #dce6f3;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.admin-complaint-card h3 {
+    color: #315b9a;
 }
 
 .admin-complaint-card button {
-    background: #315b9a;
+    background: #21865b;
     color: white;
     border: none;
     padding: 10px 16px;
+    margin-top: 12px;
     border-radius: 6px;
     cursor: pointer;
-    }
-.about-section {
-    padding: 50px 25px;
-    text-align: center;
-    background: #f4f7fc;
 }
 
-.about-section h2 {
-    font-size: 28px;
+.admin-complaint-card button:hover {
+    background: #176642;
+}
+
+/* FEATURES */
+
+.features-section {
+    background: white;
+}
+
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.feature-card {
+    background: #f0f5fc;
+    padding: 28px;
+    width: 260px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #dce6f3;
+}
+
+.feature-card h3 {
     color: #315b9a;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+}
+
+/* ABOUT */
+
+.about-section {
+    background: #eef3fa;
+    text-align: center;
 }
 
 .about-section p {
-    max-width: 700px;
-    margin: auto;
-    line-height: 1.8;
-    font-size: 16px;
+    max-width: 750px;
+    margin: 20px auto;
+    color: #52647a;
+}
+
+/* FOOTER */
+
+footer {
+    background: #172b4d;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
     }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 70px 18px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .dashboard-card,
+    .feature-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+}
