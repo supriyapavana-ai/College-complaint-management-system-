@@ -154,3 +154,59 @@ footer {
         gap: 15px;
     }
 }
+/* Complaint Form Section */
+
+.complaint-section {
+    background: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.complaint-section h2 {
+    color: #243b70;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.complaint-section p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+#complaintForm {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#complaintForm input,
+#complaintForm select,
+#complaintForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5dce8;
+    border-radius: 7px;
+    font-size: 15px;
+    background: #f9fbff;
+}
+
+#complaintForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#complaintForm button {
+    background: #3157a4;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#complaintForm button:hover {
+    background: #243b70;
+    }
