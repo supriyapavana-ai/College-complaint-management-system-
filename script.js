@@ -157,3 +157,15 @@ function displayAdminComplaints() {
 }
 
 displayAdminComplaints();
+function resolveComplaint(id) {
+    const complaint = complaints.find(c => c.id === id);
+
+    if (complaint) {
+        complaint.status = "Resolved";
+        saveComplaints();
+        updateDashboard();
+        displayAdminComplaints();
+
+        alert("Complaint marked as resolved!");
+    }
+}
