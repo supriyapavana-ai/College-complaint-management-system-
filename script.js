@@ -124,3 +124,32 @@ function updateDashboard() {
 }
 
 updateDashboard();
+function displayAdminComplaints() {
+    const container = document.getElementById("adminComplaints");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (complaints.length === 0) {
+        container.textContent = "No complaints to display yet.";
+        return;
+    }
+
+    complaints.forEach(complaint => {
+        const card = document.createElement("div");
+        card.className = "admin-complaint-card";
+
+        card.innerHTML = `
+            <h3>${complaint.title}</h3>
+            <p>Category: ${complaint.category}</p>
+            <p>Location: ${complaint.location}</p>
+            <p>Status: ${complaint.status}</p>
+            <p>Complaint ID: ${complaint.id}</p>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+displayAdminComplaints();
