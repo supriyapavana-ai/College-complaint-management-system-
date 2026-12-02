@@ -116,3 +116,12 @@ function trackComplaint() {
 
     }
     }
+function updateDashboard() {
+    const counts = getComplaintCounts();
+
+    document.getElementById("totalComplaints").textContent = counts.total;
+    document.getElementById("pendingComplaints").textContent = counts.pending;
+    document.getElementById("resolvedComplaints").textContent = counts.resolved;
+}
+
+updateDashboard();
