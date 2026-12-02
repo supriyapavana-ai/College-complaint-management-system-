@@ -210,3 +210,35 @@ footer {
 #complaintForm button:hover {
     background: #243b70;
     }
+.dashboard-section {
+    padding: 50px 20px;
+    text-align: center;
+    background: #f4f7fc;
+}
+
+.dashboard-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.dashboard-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    width: 200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.dashboard-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #315b9a;
+    }
