@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CampusConnect | Complaint Portal</title>
+    <title>CampusCore | College Complaint Management System</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,198 +15,244 @@
     <!-- Navigation Bar -->
     <header>
         <nav class="navbar">
-            <div class="logo">CampusConnect</div>
+            <div class="logo">CampusCore</div>
 
-            <ul>
+            <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#complaint">Submit Complaint</a></li>
                 <li><a href="#tracking">Track Complaint</a></li>
+                <li><a href="#dashboard">Student Dashboard</a></li>
+                <li><a href="#admin">Admin</a></li>
                 <li><a href="#about">About</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Welcome Section -->
-    <section class="hero" id="home">
-        <h1>Welcome to CampusConnect</h1>
 
-        <h2>Your Voice Matters. Let's Improve Our Campus.</h2>
+    <!-- Home Section -->
+    <section class="hero" id="home">
+
+        <h1>Welcome to CampusCore</h1>
+
+        <p>Connecting Concerns. Creating Solutions.</p>
 
         <p>
-            A simple platform for students to report college issues,
-            submit complaints and track their resolution.
+            A centralized platform for students to report campus
+            issues and track their resolution.
         </p>
 
-        <div class="buttons">
-            <a href="#" class="btn">Submit a Complaint</a>
-            <a href="#tracking" class="btn secondary">Track Complaint</a>
+        <div class="hero-buttons">
+            <a href="#complaint" class="btn">Submit a Complaint</a>
+
+            <a href="#tracking" class="btn">Track Complaint</a>
         </div>
+
     </section>
-<!-- Complaint Form -->
-<section class="complaint-section" id="complaint">
 
-    <h2>Submit a Complaint</h2>
 
-    <p>Tell us about the issue you're facing on campus.</p>
+    <!-- Complaint Submission Section -->
+    <section class="complaint-section" id="complaint">
 
-    <form id="complaintForm">
+        <h2>Submit a Complaint</h2>
 
-        <input type="text" id="studentName"
-        placeholder="Student Name" required>
+        <p>Tell us about the issue you are facing on campus.</p>
 
-        <input type="text" id="usn"
-        placeholder="University Seat Number (USN)" required>
+        <form id="complaintForm">
 
-        <select id="department" required>
-            <option value="">Select Department</option>
-            <option>AI & Data Science</option>
-            <option>Computer Science</option>
-            <option>Information Science</option>
-            <option>Electronics</option>
-            <option>Mechanical</option>
-            <option>Other</option>
-        </select>
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Student Name"
+                required
+            >
 
-        <select id="category" required>
-            <option value="">Select Complaint Category</option>
-            <option>Wi-Fi</option>
-            <option>Classroom</option>
-            <option>Washroom</option>
-            <option>Drinking Water</option>
-            <option>Infrastructure</option>
-            <option>Other</option>
-        </select>
+            <input
+                type="text"
+                id="usn"
+                placeholder="University Seat Number (USN)"
+                required
+            >
 
-        <input type="text" id="location"
-        placeholder="Location of the Issue" required>
+            <select id="department" required>
+                <option value="">Select Department</option>
+                <option value="AI & Data Science">AI & Data Science</option>
+                <option value="CSE">Computer Science</option>
+                <option value="ISE">Information Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Other">Other</option>
+            </select>
 
-        <input type="text" id="title"
-        placeholder="Complaint Title" required>
+            <select id="category" required>
+                <option value="">Select Complaint Category</option>
+                <option value="Wi-Fi">Wi-Fi</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Washroom">Washroom</option>
+                <option value="Drinking Water">Drinking Water</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Other">Other</option>
+            </select>
 
-        <textarea id="description"
-        placeholder="Describe your problem..." required></textarea>
+            <input
+                type="text"
+                id="location"
+                placeholder="Location of the Issue"
+                required
+            >
 
-        <button type="submit">Submit Complaint</button>
+            <input
+                type="text"
+                id="title"
+                placeholder="Complaint Title"
+                required
+            >
 
-    </form>
+            <textarea
+                id="description"
+                placeholder="Describe your complaint..."
+                rows="5"
+                required
+            ></textarea>
 
-            </section>
-// Handle complaint form submission
+            <button type="submit">Submit Complaint</button>
 
-const complaintForm = document.getElementById("complaintForm");
+        </form>
 
-if (complaintForm) {
+    </section>
 
-    complaintForm.addEventListener("submit", function(event) {
 
-        event.preventDefault();
+    <!-- Complaint Tracking Section -->
+    <section class="tracking-section" id="tracking">
 
-        const complaint = {
-            id: Date.now(),
+        <h2>Track Your Complaint</h2>
 
-            studentName: document.getElementById("studentName").value,
-            usn: document.getElementById("usn").value,
-            department: document.getElementById("department").value,
-            category: document.getElementById("category").value,
-            location: document.getElementById("location").value,
-            title: document.getElementById("title").value,
-            description: document.getElementById("description").value,
+        <p>Enter your Complaint ID to check its current status.</p>
 
-            status: "Pending",
-            date: new Date().toLocaleDateString()
-        };
+        <div class="tracking-box">
 
-        complaints.push(complaint);
+            <input
+                type="number"
+                id="complaintId"
+                placeholder="Enter Complaint ID"
+            >
 
-        saveComplaints();
+            <button type="button" onclick="trackComplaint()">
+                Track Status
+            </button>
 
-        alert("Complaint submitted successfully!");
+            <div id="trackingResult"></div>
 
-        complaintForm.reset();
+        </div>
 
-    });
+    </section>
 
-} 
+
     <!-- Student Dashboard -->
+    <section class="dashboard-section" id="dashboard">
 
-<section class="dashboard-section" id="dashboard">
+        <h2>Student Dashboard</h2>
 
-    <h2>Student Dashboard</h2>
+        <p>Overview of submitted complaints.</p>
 
-    <p>Overview of your submitted complaints.</p>
+        <div class="dashboard-container">
 
-    <div class="dashboard-container">
+            <div class="dashboard-card">
+                <h3>Total Complaints</h3>
+                <p id="totalComplaints">0</p>
+            </div>
 
-        <div class="dashboard-card">
-            <h3>Total Complaints</h3>
-            <p id="totalComplaints">0</p>
+            <div class="dashboard-card">
+                <h3>Pending</h3>
+                <p id="pendingComplaints">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Resolved</h3>
+                <p id="resolvedComplaints">0</p>
+            </div>
+
         </div>
 
-        <div class="dashboard-card">
-            <h3>Pending</h3>
-            <p id="pendingComplaints">0</p>
-        </div>
+    </section>
 
-        <div class="dashboard-card">
-            <h3>Resolved</h3>
-            <p id="resolvedComplaints">0</p>
-        </div>
 
-    </div>
-
-</section>
+    <!-- Admin Dashboard -->
     <section class="admin-section" id="admin">
-    <h2>Admin Dashboard</h2>
-    <p>View and manage student complaints.</p>
 
-    <div class="admin-box">
-        <h3>Complaint Management</h3>
-        <p>Administrators can review complaints and update their status.</p>
+        <h2>Admin Dashboard</h2>
 
-        <div id="adminComplaints">
-            No complaints to display yet.
+        <p>View and manage submitted student complaints.</p>
+
+        <div class="admin-box">
+
+            <h3>Complaint Management</h3>
+
+            <div id="adminComplaints">
+                No complaints to display yet.
+            </div>
+
         </div>
-    </div>
+
     </section>
-    <section id="about" class="about-section">
-    <h2>About Our Project</h2>
-    <p>
-        College Complaint Management System helps students
-        submit complaints, track their status, and improve
-        campus facilities.
-    </p>
-    </section>
+
+
     <!-- Features Section -->
-    <section class="features">
+    <section class="features-section" id="features">
 
-        <h2>How It Works</h2>
+        <h2>Our Features</h2>
 
-        <div class="feature-container">
+        <div class="features-container">
 
             <div class="feature-card">
-                <h3>📝 Submit</h3>
-                <p>Report issues related to classrooms, Wi-Fi, infrastructure and more.</p>
+                <h3>Submit Complaints</h3>
+                <p>Report campus-related issues through a simple form.</p>
             </div>
 
             <div class="feature-card">
-                <h3>🔍 Track</h3>
-                <p>Keep track of your submitted complaints and their current status.</p>
+                <h3>Track Complaints</h3>
+                <p>Check the current status of submitted complaints.</p>
             </div>
 
             <div class="feature-card">
-                <h3>✅ Resolve</h3>
-                <p>Administrators review complaints and update their progress.</p>
+                <h3>Resolve Issues</h3>
+                <p>Help improve campus facilities through complaint management.</p>
             </div>
 
         </div>
+
     </section>
+
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+
+        <h2>About CampusCore</h2>
+
+        <p>
+            CampusCore is a College Complaint Management System
+            designed to provide students with a convenient way
+            to report campus-related problems and monitor their
+            resolution. It aims to improve communication between
+            students and college administration.
+        </p>
+
+    </section>
+
 
     <!-- Footer -->
     <footer>
-        <p>CampusConnect | College Complaint Management System</p>
+
+        <p>
+            &copy; 2026 CampusCore.
+            College Complaint Management System.
+        </p>
+
     </footer>
 
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
-</html>
+
+    </html>
