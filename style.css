@@ -242,3 +242,39 @@ footer {
     font-weight: bold;
     color: #315b9a;
     }
+.admin-section {
+    padding: 50px 20px;
+    text-align: center;
+    background: #ffffff;
+}
+
+.admin-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.admin-box {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #f4f7fc;
+    border-radius: 12px;
+}
+
+.admin-complaint-card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.admin-complaint-card button {
+    background: #315b9a;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    }
