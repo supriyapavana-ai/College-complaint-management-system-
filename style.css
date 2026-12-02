@@ -278,3 +278,21 @@ footer {
     border-radius: 6px;
     cursor: pointer;
     }
+.about-section {
+    padding: 50px 25px;
+    text-align: center;
+    background: #f4f7fc;
+}
+
+.about-section h2 {
+    font-size: 28px;
+    color: #315b9a;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+    }
