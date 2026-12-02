@@ -50,3 +50,39 @@ function getComplaintCounts() {
 }
 
 console.log("Complaint Management System loaded!");
+// Handle complaint form submission
+
+const complaintForm = document.getElementById("complaintForm");
+
+if (complaintForm) {
+
+    complaintForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const complaint = {
+            id: Date.now(),
+
+            studentName: document.getElementById("studentName").value,
+            usn: document.getElementById("usn").value,
+            department: document.getElementById("department").value,
+            category: document.getElementById("category").value,
+            location: document.getElementById("location").value,
+            title: document.getElementById("title").value,
+            description: document.getElementById("description").value,
+
+            status: "Pending",
+            date: new Date().toLocaleDateString()
+        };
+
+        complaints.push(complaint);
+
+        saveComplaints();
+
+        alert("Complaint submitted successfully!");
+
+        complaintForm.reset();
+
+    });
+
+        }
