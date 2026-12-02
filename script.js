@@ -1,9 +1,16 @@
-// College Complaint Management System
+// CAMPUSCORE - COMPLAINT MANAGEMENT SYSTEM
 
-// Get saved complaints from local storage
-let complaints = JSON.parse(
-    localStorage.getItem("complaints")
-) || [];
+// Load saved complaints
+let complaints = [];
+
+try {
+    complaints = JSON.parse(
+        localStorage.getItem("complaints")
+    ) || [];
+} catch (error) {
+    complaints = [];
+}
+
 
 // Save complaints
 function saveComplaints() {
@@ -13,29 +20,9 @@ function saveComplaints() {
     );
 }
 
-// Submit a new complaint
-function addComplaint(title, description, category, location) {
 
-    const complaint = {
-        id: Date.now(),
-        title: title,
-        description: description,
-        category: category,
-        location: location,
-        status: "Pending",
-        date: new Date().toLocaleDateString()
-    };
-
-    complaints.push(complaint);
-
-    saveComplaints();
-
-    alert("Your complaint has been submitted successfully!");
-}
-
-// Count complaints by status
+// Get complaint counts
 function getComplaintCounts() {
-
     return {
         total: complaints.length,
 
@@ -49,44 +36,70 @@ function getComplaintCounts() {
     };
 }
 
-console.log("Complaint Management System loaded!");
-// Handle complaint form submission
 
+// Update Student Dashboard
+function updateDashboard() {
+    const counts = getComplaintCounts();
+
+    document.getElementById("totalComplaints").textContent =
+        counts.total;
+
+    document.getElementById("pendingComplaints").textContent =
+        counts.pending;
+
+    document.getElementById("resolvedComplaints").textContent =
+        counts.resolved;
+}
+
+
+// Submit Complaint
 const complaintForm = document.getElementById("complaintForm");
 
-if (complaintForm) {
+complaintForm.addEventListener("submit", function(event) {
 
-    complaintForm.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-        event.preventDefault();
+    const complaint = {
+        id: Date.now(),
 
-        const complaint = {
-            id: Date.now(),
+        studentName: document.getElementById("studentName").value,
 
-            studentName: document.getElementById("studentName").value,
-            usn: document.getElementById("usn").value,
-            department: document.getElementById("department").value,
-            category: document.getElementById("category").value,
-            location: document.getElementById("location").value,
-            title: document.getElementById("title").value,
-            description: document.getElementById("description").value,
+        usn: document.getElementById("usn").value,
 
-            status: "Pending",
-            date: new Date().toLocaleDateString()
-        };
+        department: document.getElementById("department").value,
 
-        complaints.push(complaint);
-saveComplaints();
-updateDashboard();
+        category: document.getElementById("category").value,
 
-alert("Complaint submitted! Your ID is: " + complaint.id);
-        complaintForm.reset();
+        location: document.getElementById("location").value,
 
-    });
+        title: document.getElementById("title").value,
 
-        }
+        description: document.getElementById("description").value,
+
+        status: "Pending",
+
+        date: new Date().toLocaleDateString()
+    };
+
+    complaints.push(complaint);
+
+    saveComplaints();
+
+    updateDashboard();
+
+    displayAdminComplaints();
+
+    alert(
+        "Complaint submitted successfully!\nYour Complaint ID is: "
+        + complaint.id
+    );
+
+    complaintForm.reset();
+
+});
+
+
 // Track Complaint
-
 function trackComplaint() {
 
     const id = document.getElementById("complaintId").value;
@@ -94,7 +107,7 @@ function trackComplaint() {
     const result = document.getElementById("trackingResult");
 
     if (!id) {
-        result.textContent = "Please enter a complaint ID.";
+        result.textContent = "Please enter your Complaint ID.";
         return;
     }
 
@@ -114,58 +127,101 @@ function trackComplaint() {
         result.textContent = "Complaint ID not found.";
 
     }
-    }
-function updateDashboard() {
-    const counts = getComplaintCounts();
-
-    document.getElementById("totalComplaints").textContent = counts.total;
-    document.getElementById("pendingComplaints").textContent = counts.pending;
-    document.getElementById("resolvedComplaints").textContent = counts.resolved;
 }
 
-updateDashboard();
-function displayAdminComplaints() {
-    const container = document.getElementById("adminComplaints");
 
-    if (!container) return;
+// Display Complaints in Admin Dashboard
+function displayAdminComplaints() {
+
+    const container = document.getElementById("adminComplaints");
 
     container.innerHTML = "";
 
     if (complaints.length === 0) {
+
         container.textContent = "No complaints to display yet.";
+
         return;
     }
 
     complaints.forEach(complaint => {
+
         const card = document.createElement("div");
+
         card.className = "admin-complaint-card";
 
-        card.innerHTML = `
-            <h3>${complaint.title}</h3>
-            <p>Category: ${complaint.category}</p>
-            <p>Location: ${complaint.location}</p>
-            <p>Status: ${complaint.status}</p>
-<p>Complaint ID: ${complaint.id}</p>
+        const title = document.createElement("h3");
+        title.textContent = complaint.title;
 
-<button onclick="resolveComplaint(${complaint.id})">
-    Mark as Resolved
-</button>
-        `;
+        const student = document.createElement("p");
+        student.textContent = "Student: " + complaint.studentName;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + complaint.category;
+
+        const location = document.createElement("p");
+        location.textContent = "Location: " + complaint.location;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + complaint.status;
+
+        const id = document.createElement("p");
+        id.textContent = "Complaint ID: " + complaint.id;
+
+        card.append(
+            title,
+            student,
+            category,
+            location,
+            status,
+            id
+        );
+
+        if (complaint.status === "Pending") {
+
+            const button = document.createElement("button");
+
+            button.textContent = "Mark as Resolved";
+
+            button.onclick = function() {
+                resolveComplaint(complaint.id);
+            };
+
+            card.appendChild(button);
+        }
 
         container.appendChild(card);
+
     });
 }
 
-displayAdminComplaints();
+
+// Resolve Complaint
 function resolveComplaint(id) {
-    const complaint = complaints.find(c => c.id === id);
+
+    const complaint = complaints.find(
+        c => c.id === id
+    );
 
     if (complaint) {
+
         complaint.status = "Resolved";
+
         saveComplaints();
+
         updateDashboard();
+
         displayAdminComplaints();
 
         alert("Complaint marked as resolved!");
+
     }
 }
+
+
+// Load dashboard when page opens
+updateDashboard();
+
+displayAdminComplaints();
+
+console.log("CampusCore loaded successfully!");
