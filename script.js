@@ -145,7 +145,11 @@ function displayAdminComplaints() {
             <p>Category: ${complaint.category}</p>
             <p>Location: ${complaint.location}</p>
             <p>Status: ${complaint.status}</p>
-            <p>Complaint ID: ${complaint.id}</p>
+<p>Complaint ID: ${complaint.id}</p>
+
+<button onclick="resolveComplaint(${complaint.id})">
+    Mark as Resolved
+</button>
         `;
 
         container.appendChild(card);
